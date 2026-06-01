@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pooja & Gaurav - Wedding Invitation</title>
+  <meta name="description" content="You are cordially invited to celebrate the wedding of Pooja and Gaurav. Join us for the ceremonies on November 24-26, 2026. RSVP online.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Music Element -->
+  <audio id="bg-music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mp3">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- ==========================================================================
+       SCREEN 1: INTERACTIVE ENVELOPE (LANDING PAGE)
+       ========================================================================== -->
+  <div id="envelope-screen">
+    <div class="bg-mandala"></div>
+    
+    <div class="envelope-container" id="envelope-container">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="envelope-sides"></div>
+        <div class="envelope-card">
+          <h3>The Wedding Invitation</h3>
+          <div class="ornament" style="margin: 5px 0;">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+          </div>
+          <p>Please Open to Reveal</p>
+          <div class="couple-names">Pooja & Gaurav</div>
+          <p>Save The Date<br>November 25, 2026</p>
+        </div>
+        
+        <!-- Interactive Golden Wax Seal -->
+        <div class="wax-seal" id="wax-seal">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </div>
+      <div class="wax-seal-label">Click Seal to Open</div>
+    </div>
+  </div>
+
+
+  <!-- ==========================================================================
+       SCREEN 2: MAIN SINGLE PAGE SITE CONTENT
+       ========================================================================== -->
+  <div id="main-site">
+    
+    <!-- Premium Sticky Header Navigation -->
+    <header id="site-header">
+      <a href="#hero" class="logo">P & G</a>
+      
+      <nav id="nav-menu">
+        <a href="#hero">Home</a>
+        <a href="#story">Our Story</a>
+        <a href="#functions">Ceremonies</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#rsvp">RSVP</a>
+        <a href="#wishes">Wishes</a>
+      </nav>
+      
+      <div style="display: flex; gap: 15px; align-items: center;">
+        <!-- Background Music Control Toggle -->
+        <button class="music-btn" id="music-toggle" aria-label="Toggle Music">
+          <svg id="music-on-icon" viewBox="0 0 24 24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+          </svg>
+          <svg id="music-off-icon" viewBox="0 0 24 24" style="display:none;">
+            <path d="M4.27 3L3 4.27l9 9v.28c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V14.27l5.73 5.73L21 18.73 4.27 3zM14 7h4V3h-6v5.18l2 2z"/>
+          </svg>
+        </button>
+
+        <!-- Mobile Navigation Menu Toggle -->
+        <div class="menu-toggle" id="menu-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="hero">
+      <div class="celebration-particles" id="particles-container"></div>
+      
+      <span class="invitation-salutation">With Joyful Hearts, We Invite You</span>
+      
+      <h1>The Wedding of</h1>
+      <div class="wedding-couple-name">Pooja & Gaurav</div>
+      
+      <div class="ornament">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm0-8h-2V7h2v2zm4 8h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+        </svg>
+      </div>
+
+      <p class="wedding-tagline">Are getting married on November 25, 2026</p>
+
+      <!-- Countdown Live Timer -->
+      <div class="countdown-container">
+        <div class="countdown-box">
+          <span class="countdown-num" id="days">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="hours">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="minutes">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="seconds">00</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STORY SECTION -->
+    <section id="story">
+      <h2 class="section-title">Our Story</h2>
+      <p class="section-subtitle">How our beautiful journey began</p>
+      
+      <div class="ornament">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <div class="story-timeline">
+        <!-- Item 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">October 12, 2024</span>
+            <h4>First Hello</h4>
+            <p>Our paths crossed at a cozy cafe during a autumn afternoon. What was supposed to be a short business chat evolved into a four-hour conversation about our dreams, travels, and favorite music. We instantly knew we had found a home in each other.</p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">March 14, 2025</span>
+            <h4>The Yes Moment</h4>
+            <p>Under a canopy of golden fairy lights in a beautiful glasshouse garden, Gaurav got down on one knee. With tears, laughter, and a heart full of love, Pooja said a million times Yes!</p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">November 25, 2026</span>
+            <h4>Our Forever Starts</h4>
+            <p>And now, we prepare to bind our souls in the sacred bond of holy matrimony. We cannot wait to celebrate this special milestone surrounded by the people we cherish the most.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FUNCTIONS SECTION -->
+    <section id="functions">
+      <h2 class="section-title">Wedding Functions</h2>
+      <p class="section-subtitle">Join us in celebrating our special ceremonies</p>
+      
+      <div class="ornament">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2-1.1 0-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+        </svg>
+      </div>
+
+      <div class="events-grid">
+        <!-- Event 1: Haldi -->
+        <div class="event-card">
+          <div class="event-icon">
+            <!-- Haldi / Flower Icon -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3C6.5 3 2 6.5 2 12c0 2.8 1.1 5.3 3 7.1.6.6 1.4.9 2.2.9h9.6c.8 0 1.6-.3 2.2-.9 1.9-1.8 3-4.3 3-7.1 0-5.5-4.5-9-10-9zm0 14c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5z"/>
+            </svg>
+          </div>
+          <h3>Haldi Ceremony</h3>
+          <span class="event-date">Tuesday, November 24, 2026</span>
+          <span class="event-time">11:00 AM Onwards</span>
+          <p class="event-venue">Sunshine Lawns, Grand Imperial Hotels,<br>Colaba, Mumbai</p>
+          <span class="event-dress">Dress Code: Sunny Yellow / Floral</span>
+          
+          <div class="card-actions">
+            <a href="https://maps.google.com" target="_blank" class="btn-secondary">View Map</a>
+            <button class="btn-secondary btn-calendar" data-title="Haldi Ceremony - Pooja & Gaurav Wedding" data-date="20261124T110000" data-venue="Sunshine Lawns, Grand Imperial, Mumbai">Add Calendar</button>
+          </div>
+        </div>
+
+        <!-- Event 2: Mehendi & Sangeet -->
+        <div class="event-card">
+          <div class="event-icon">
+            <!-- Music / Sangeet Icon -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+            </svg>
+          </div>
+          <h3>Mehendi & Sangeet</h3>
+          <span class="event-date">Tuesday, November 24, 2026</span>
+          <span class="event-time">6:00 PM Onwards</span>
+          <p class="event-venue">Grand Ballroom, Grand Imperial Hotels,<br>Colaba, Mumbai</p>
+          <span class="event-dress">Dress Code: Elegant Green / Indo-Western</span>
+
+          <div class="card-actions">
+            <a href="https://maps.google.com" target="_blank" class="btn-secondary">View Map</a>
+            <button class="btn-secondary btn-calendar" data-title="Mehendi & Sangeet - Pooja & Gaurav Wedding" data-date="20261124T180000" data-venue="Grand Ballroom, Grand Imperial, Mumbai">Add Calendar</button>
+          </div>
+        </div>
+
+        <!-- Event 3: Holy Wedding -->
+        <div class="event-card">
+          <div class="event-icon">
+            <!-- Wedding Ring / Mandap Icon -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2-8c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2z"/>
+            </svg>
+          </div>
+          <h3>The Wedding</h3>
+          <span class="event-date">Wednesday, November 25, 2026</span>
+          <span class="event-time">4:00 PM (Baraat at 3:30 PM)</span>
+          <p class="event-venue">Imperial Majestic Lawns, Grand Imperial Hotels,<br>Colaba, Mumbai</p>
+          <span class="event-dress">Dress Code: Traditional Red / Gold / Cream</span>
+
+          <div class="card-actions">
+            <a href="https://maps.google.com" target="_blank" class="btn-secondary">View Map</a>
+            <button class="btn-secondary btn-calendar" data-title="Holy Wedding Shaadi - Pooja & Gaurav" data-date="20261125T160000" data-venue="Imperial Majestic Lawns, Grand Imperial, Mumbai">Add Calendar</button>
+          </div>
+        </div>
+
+        <!-- Event 4: Grand Reception -->
+        <div class="event-card">
+          <div class="event-icon">
+            <!-- Reception Glass Icon -->
+            <svg viewBox="0 0 24 24">
+              <path d="M11 2v9c-2.24-.44-4-2.42-4-4.8V2h8v4.2c0 2.38-1.76 4.36-4 4.8v9h4v2H7v-2h4z"/>
+            </svg>
+          </div>
+          <h3>Grand Reception</h3>
+          <span class="event-date">Thursday, November 26, 2026</span>
+          <span class="event-time">7:00 PM Onwards</span>
+          <p class="event-venue">Imperial Royal Gardens, Grand Imperial Hotels,<br>Colaba, Mumbai</p>
+          <span class="event-dress">Dress Code: Tuxedos & Gowns / Glamorous Ethnic</span>
+
+          <div class="card-actions">
+            <a href="https://maps.google.com" target="_blank" class="btn-secondary">View Map</a>
+            <button class="btn-secondary btn-calendar" data-title="Grand Reception Reception - Pooja & Gaurav" data-date="20261126T190000" data-venue="Imperial Royal Gardens, Grand Imperial, Mumbai">Add Calendar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PHOTO GALLERY SECTION -->
+    <section id="gallery">
+      <h2 class="section-title">Memories Gallery</h2>
+      <p class="section-subtitle">A glimpse of our precious moments together</p>
+      
+      <div class="ornament">
+        <svg viewBox="0 0 24 24">
+          <path d="M22 16V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L16 11l4 5H8l3-4zM2 6v14c0 1.1.9 2 2 2h14v-2H4V6H2z"/>
+        </svg>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Gallery Images (using high quality premium wedding photography presets from Unsplash) -->
+        <div class="gallery-item" data-img="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=400&auto=format&fit=crop" alt="Pooja & Gaurav Moment 1">
+          <div class="gallery-overlay">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 5 9.5 11.99 5 14 5s14 7.01 14 9.5-2.01 5-5 5z"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-img="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=400&auto=format&fit=crop" alt="Pooja & Gaurav Moment 2">
+          <div class="gallery-overlay">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 5 9.5 11.99 5 14 5s14 7.01 14 9.5-2.01 5-5 5z"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-img="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=800&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=400&auto=format&fit=crop" alt="Pooja & Gaurav Moment 3">
+          <div class="gallery-overlay">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 5 9.5 11.99 5 14 5s14 7.01 14 9.5-2.01 5-5 5z"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-img="https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?q=80&w=800&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?q=80&w=400&auto=format&fit=crop" alt="Pooja & Gaurav Moment 4">
+          <div class="gallery-overlay">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 5 9.5 11.99 5 14 5s14 7.01 14 9.5-2.01 5-5 5z"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-img="https://images.unsplash.com/photo-1591604466107-ec97de577aff?q=80&w=800&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?q=80&w=400&auto=format&fit=crop" alt="Pooja & Gaurav Moment 5">
+          <div class="gallery-overlay">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 5 9.5 11.99 5 14 5s14 7.01 14 9.5-2.01 5-5 5z"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-img="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?q=80&w=800&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?q=80&w=400&auto=format&fit=crop" alt="Pooja & Gaurav Moment 6">
+          <div class="gallery-overlay">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 5 9.5 11.99 5 14 5s14 7.01 14 9.5-2.01 5-5 5z"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RSVP SECTION -->
+    <section id="rsvp">
+      <h2 class="section-title">Are You Attending?</h2>
+      <p class="section-subtitle">Kindly RSVP before November 10, 2026 to help us finalize arrangements</p>
+      
+      <div class="ornament">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <div class="rsvp-form-container">
+        <form id="rsvp-form">
+          <div class="form-group">
+            <label for="guest-name">Your Full Name</label>
+            <input type="text" id="guest-name" class="form-input" placeholder="Enter your name" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guest-email">Email Address</label>
+              <input type="email" id="guest-email" class="form-input" placeholder="Your email address" required>
+            </div>
+            <div class="form-group">
+              <label for="guest-phone">Phone Number</label>
+              <input type="tel" id="guest-phone" class="form-input" placeholder="Your 10-digit number" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guest-count">Number of Guests</label>
+              <select id="guest-count" class="form-input" required>
+                <option value="1">1 Person</option>
+                <option value="2">2 People</option>
+                <option value="3">3 People</option>
+                <option value="4">4 People</option>
+                <option value="5">5+ (Family)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="guest-meals">Meal Preference</label>
+              <select id="guest-meals" class="form-input" required>
+                <option value="Pure Vegetarian">Traditional Pure Veg</option>
+                <option value="Non-Vegetarian">Continental Non-Veg</option>
+                <option value="Jain Meal">Jain Meal</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Will you join us?</label>
+            <div class="attendance-options">
+              <div class="radio-card">
+                <input type="radio" name="attendance" id="attend-yes" value="Yes, I will attend" checked>
+                <label for="attend-yes">Yes, Joyfully!</label>
+              </div>
+              <div class="radio-card">
+                <input type="radio" name="attendance" id="attend-no" value="No, I cannot attend">
+                <label for="attend-no">Regretfully No</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="guest-wishes">Special Request / Message for the Couple</label>
+            <textarea id="guest-wishes" class="form-input" rows="3" placeholder="Leave a beautiful message or dietary note..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Submit RSVP</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. BLESSINGS & WISHES SECTION -->
+    <section id="wishes">
+      <h2 class="section-title">Blessings Wall</h2>
+      <p class="section-subtitle">Shower the lovely couple with your warm blessings</p>
+      
+      <div class="ornament">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <!-- Add Wish Box -->
+      <div class="wish-input-box">
+        <h3>Write a Blessing</h3>
+        <form id="wish-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="wish-author">Your Name</label>
+              <input type="text" id="wish-author" class="form-input" placeholder="e.g. Rahul Sharma" required>
+            </div>
+            <div class="form-group">
+              <label for="wish-relation">Relationship to Couple</label>
+              <select id="wish-relation" class="form-input" required>
+                <option value="Friend of Pooja">Friend of Pooja</option>
+                <option value="Friend of Gaurav">Friend of Gaurav</option>
+                <option value="Family Member">Family Member</option>
+                <option value="Well Wisher">Well Wisher</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="wish-text">Your Blessing Message</label>
+            <textarea id="wish-text" class="form-input" rows="3" placeholder="Write a beautiful blessing to make their day extra special..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="max-width: 250px; margin: 0 auto; display: block;">Post Blessing</button>
+        </form>
+      </div>
+
+      <!-- Interactive Wishes Display Board -->
+      <div class="wishes-board" id="wishes-board">
+        <!-- Rendered dynamically by javascript. Static fallbacks are shown below -->
+        <div class="wish-card">
+          <h4 class="wish-author">Sunita & Vinod Mehta</h4>
+          <span class="wish-relation">Family Member</span>
+          <p class="wish-text">Dear Pooja & Gaurav, wishing you a life filled with laughter, endless support, and boundless love. Congratulations on starting this beautiful new chapter together!</p>
+        </div>
+        <div class="wish-card">
+          <h4 class="wish-author">Karan Johar</h4>
+          <span class="wish-relation">Friend of Gaurav</span>
+          <p class="wish-text">Congratulations, guys! Gaurav, you finally found your partner-in-crime. Pooja, welcome to our crazy group! Wishing you both a spectacular wedding and a brilliant marriage.</p>
+        </div>
+        <div class="wish-card">
+          <h4 class="wish-author">Dr. Ananya Rao</h4>
+          <span class="wish-relation">Friend of Pooja</span>
+          <p class="wish-text">Pooja, seeing you smile so brightly next to Gaurav makes my heart so happy. You two are a perfect match made in heaven. Cheers to love, happiness, and forever!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer>
+      <div class="footer-logo">Pooja & Gaurav</div>
+      <p class="footer-hosts">Are getting married • Save the Date</p>
+      
+      <div class="footer-contacts">
+        <div class="contact-card">
+          <h5>Pooja's Family</h5>
+          <p>Mr. & Mrs. R.K. Sharma</p>
+          <a href="tel:+919876543210">+91 98765 43210</a>
+        </div>
+        <div class="contact-card">
+          <h5>Gaurav's Family</h5>
+          <p>Mr. & Mrs. S.P. Gupta</p>
+          <a href="tel:+919876543211">+91 98765 43211</a>
+        </div>
+      </div>
+      
+      <div class="ornament" style="margin-bottom: 20px;">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      
+      <div class="footer-bottom">
+        &copy; 2026 Pooja & Gaurav Wedding. Made with Love. All rights reserved.
+      </div>
+    </footer>
+
+  </div>
+
+
+  <!-- ==========================================================================
+       POPUP & MODAL WIDGETS
+       ========================================================================== -->
+
+  <!-- RSVP Thank You Modal -->
+  <div class="modal" id="rsvp-modal">
+    <div class="modal-card">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+        </svg>
+      </div>
+      <h3>RSVP Submitted!</h3>
+      <p id="rsvp-modal-msg">Thank you so much for responding. Your presence will multiply our joy on this auspicious occasion!</p>
+      <button class="btn-primary" style="max-width: 150px; margin: 0 auto;" onclick="closeModal('rsvp-modal')">Thank You</button>
+    </div>
+  </div>
+
+  <!-- Dynamic Calendar Modal/Prompt -->
+  <div class="modal" id="calendar-modal">
+    <div class="modal-card">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+        </svg>
+      </div>
+      <h3>Add to Calendar</h3>
+      <p>Save this ceremony directly into your preferred calendar to receive timely alerts.</p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a href="#" id="google-cal-link" target="_blank" class="btn-primary" style="text-decoration:none;">Google Calendar</a>
+        <a href="#" id="ics-cal-link" download class="btn-secondary" style="text-decoration:none;">Download Apple/Outlook ICS</a>
+      </div>
+      <button class="btn-secondary" style="margin-top: 15px;" onclick="closeModal('calendar-modal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Photo Gallery Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+      </svg>
+    </button>
+    <img src="" class="lightbox-content" id="lightbox-img" alt="Gallery Zoom View">
+  </div>
+
+  <!-- Background Music Fallback Player (Minified bottom bar) -->
+  <div id="music-indicator" style="position:fixed; bottom:25px; left:25px; background:rgba(74, 14, 23, 0.95); border: 1px solid var(--gold-primary); padding:10px 18px; border-radius:30px; display:none; align-items:center; gap:12px; z-index:99; box-shadow:var(--gold-glow); transition:var(--transition-smooth);">
+    <span style="width:8px; height:8px; background:#4CAF50; border-radius:50%; display:inline-block; animation: blink 1.5s infinite;"></span>
+    <span style="font-size:0.75rem; color:#fff; font-weight:600; letter-spacing:1px; text-transform:uppercase;">Playing Soft Melodies</span>
+  </div>
+
+  <style>
+    @keyframes blink {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  <script src="script.js"></script>
+</body>
+</html>

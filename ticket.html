@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paytm Travel - Bus Ticket Confirmation</title>
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- html2canvas library for downloading as image -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --paytm-blue: #00baf2;
+      --paytm-dark-blue: #002e6e;
+      --text-dark: #1d252d;
+      --text-grey: #505c66;
+      --text-light: #8a96a0;
+      --bg-grey: #f5f7fa;
+      --border-color: #ebebeb;
+      --accent-blue: #00baf2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-grey);
+      color: var(--text-dark);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Editor Control Sidebar */
+    .editor-sidebar {
+      width: 380px;
+      background: #ffffff;
+      border-right: 1px solid var(--border-color);
+      padding: 24px;
+      overflow-y: auto;
+      max-height: 100vh;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+    }
+
+    .editor-sidebar h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--paytm-dark-blue);
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--paytm-blue);
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-grey);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 1px solid #ccd3d9;
+      border-radius: 6px;
+      color: var(--text-dark);
+      background-color: #fafbfc;
+      transition: all 0.2s ease;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--paytm-blue);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(0, 186, 242, 0.15);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-action {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      margin-top: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-download {
+      background-color: var(--paytm-blue);
+      color: #ffffff;
+    }
+
+    .btn-download:hover {
+      background-color: #009ecd;
+      transform: translateY(-1px);
+    }
+
+    .btn-print {
+      background-color: var(--paytm-dark-blue);
+      color: #ffffff;
+    }
+
+    .btn-print:hover {
+      background-color: #001f4d;
+      transform: translateY(-1px);
+    }
+
+    /* Ticket Container Area */
+    .ticket-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 30px 15px;
+      overflow-y: auto;
+    }
+
+    /* Ticket Layout Styles */
+    .ticket-card {
+      width: 440px;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 16px 20px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Paytm Travel Header */
+    .ticket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--border-color);
+    }
+
+    .paytm-logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .paytm-logo svg {
+      height: 24px;
+    }
+
+    .assistance-box {
+      text-align: right;
+      font-size: 8px;
+      color: var(--text-grey);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .assistance-box span {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 600;
+      color: #000;
+      margin-top: 2px;
+    }
+
+    .assistance-box a {
+      color: var(--paytm-blue);
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    /* PNR, Ticket ID, Order ID Section */
+    .ids-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      padding: 10px 0;
+      border-bottom: 1.5px solid var(--border-color);
+      text-align: center;
+    }
+
+    .id-col {
+      border-right: 1.5px solid var(--border-color);
+    }
+
+    .id-col:last-child {
+      border-right: none;
+    }
+
+    .id-label {
+      font-size: 7.5px;
+      color: var(--text-light);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 3px;
+      letter-spacing: 0.3px;
+    }
+
+    .id-value {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    /* Journey Summary Banner (Blue Box) */
+    .journey-banner {
+      background-color: var(--paytm-dark-blue);
+      color: #ffffff;
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    .journey-banner::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      height: 1px;
+      border-top: 1px dotted rgba(255, 255, 255, 0.2);
+      top: 50%;
+      z-index: 1;
+    }
+
+    .journey-point {
+      position: relative;
+      z-index: 2;
+      background-color: var(--paytm-dark-blue);
+    }
+
+    .journey-point.dep {
+      padding-right: 10px;
+    }
+
+    .journey-point.arr {
+      padding-left: 10px;
+      text-align: right;
+    }
+
+    .jp-label {
+      font-size: 8px;
+      color: var(--paytm-blue);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .jp-city {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .jp-time {
+      font-size: 7.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .bus-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      background-color: var(--paytm-dark-blue);
+      padding: 0 10px;
+    }
+
+    .bus-indicator svg {
+      width: 18px;
+      height: 18px;
+      fill: #ffffff;
+    }
+
+    /* Bulleted Details List Box */
+    .details-box {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background-color: #ffffff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 20px;
+      row-gap: 12px;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-item.full-width {
+      grid-column: span 2;
+    }
+
+    .detail-title {
+      font-size: 8.5px;
+      color: var(--paytm-blue);
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .detail-title svg {
+      width: 10px;
+      height: 10px;
+      fill: var(--paytm-blue);
+    }
+
+    .detail-value {
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text-dark);
+    }
+
+    .detail-value.sub-info {
+      font-size: 9px;
+      color: var(--text-grey);
+      font-weight: 400;
+      margin-top: 1px;
+    }
+
+    /* Traveller Details Section */
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-top: 16px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .traveller-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 10px;
+    }
+
+    .traveller-row:last-child {
+      border-bottom: none;
+    }
+
+    .traveller-name {
+      font-weight: 600;
+      color: var(--text-dark);
+      flex: 2;
+    }
+
+    .traveller-gender {
+      color: var(--text-grey);
+      flex: 1;
+      text-align: center;
+    }
+
+    .traveller-seat {
+      font-weight: 600;
+      color: var(--text-dark);
+      flex: 1;
+      text-align: right;
+    }
+
+    /* Fare and Payment Details */
+    .fare-box {
+      border-top: 1px solid var(--border-color);
+      margin-top: 12px;
+      padding-top: 8px;
+    }
+
+    .fare-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      margin-bottom: 6px;
+      color: var(--text-grey);
+    }
+
+    .fare-row.total {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dark);
+      border-top: 1px dashed var(--border-color);
+      padding-top: 8px;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+
+    .promo-applied-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9px;
+      color: var(--text-grey);
+    }
+
+    .promo-badge {
+      background-color: var(--paytm-blue);
+      color: #ffffff;
+      font-size: 8px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    /* Cancellation Policy Section */
+    .cancellation-intro {
+      font-size: 7.5px;
+      color: var(--text-grey);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .cancellation-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8px;
+      margin-top: 6px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .cancellation-table th, .cancellation-table td {
+      border: 1px solid var(--border-color);
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    .cancellation-table th {
+      background-color: #fafbfc;
+      color: var(--text-grey);
+      font-weight: 600;
+    }
+
+    .cancellation-table td {
+      color: var(--text-dark);
+      background-color: #ffffff;
+    }
+
+    .cancellation-table tr td:first-child {
+      color: var(--text-grey);
+    }
+
+    /* Terms and Conditions Section */
+    .terms-text {
+      font-size: 7.5px;
+      color: var(--text-light);
+      line-height: 1.4;
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Screen-Only Alert */
+    .tip-box {
+      background-color: #e6f7fe;
+      border: 1px solid #b3e7f9;
+      color: var(--paytm-dark-blue);
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    /* Hide Elements on Print */
+    @media print {
+      body {
+        background-color: #ffffff;
+        display: block;
+      }
+      .editor-sidebar {
+        display: none;
+      }
+      .ticket-container {
+        padding: 0;
+        margin: 0;
+        display: block;
+      }
+      .ticket-card {
+        box-shadow: none;
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 10px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Editor Sidebar (Hidden during print / canvas download) -->
+  <div class="editor-sidebar" id="controlSidebar">
+    <h2>
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+      Ticket Editor
+    </h2>
+    <div class="tip-box">
+      <strong>Real-Time Customizer:</strong> Update any field below to watch the ticket update instantly. When ready, download as a crisp PNG image or print to PDF!
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="inputPnr">PNR Number</label>
+        <input type="text" id="inputPnr" value="2319478158">
+      </div>
+      <div class="form-group">
+        <label for="inputTicketId">Ticket ID</label>
+        <input type="text" id="inputTicketId" value="2511209">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="inputOrderId">Order ID</label>
+      <input type="text" id="inputOrderId" value="26999958747">
+    </div>
+
+    <hr style="margin: 16px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="inputDepCity">Departure City</label>
+        <input type="text" id="inputDepCity" value="ANJAR">
+      </div>
+      <div class="form-group">
+        <label for="inputArrCity">Arrival City</label>
+        <input type="text" id="inputArrCity" value="RAJKOT">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="inputDepTime">Departure Date & Time</label>
+      <input type="text" id="inputDepTime" value="2:00 PM, Sat, 06 Jun 2026">
+    </div>
+    <div class="form-group">
+      <label for="inputArrTime">Arrival Date & Time</label>
+      <input type="text" id="inputArrTime" value="6:30 PM, Sat, 06 Jun 2026">
+    </div>
+
+    <hr style="margin: 16px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+    <div class="form-group">
+      <label for="inputOperator">Bus Operator Name</label>
+      <input type="text" id="inputOperator" value="GSRTC (Gujarat State Road Transport Corp)">
+    </div>
+
+    <div class="form-group">
+      <label for="inputBusType">Bus Type</label>
+      <input type="text" id="inputBusType" value="GSRTC AC Sleeper 2+1">
+    </div>
+
+    <div class="form-group">
+      <label for="inputBoarding">Boarding Point</label>
+      <input type="text" id="inputBoarding" value="Anjar bus stand">
+    </div>
+
+    <div class="form-group">
+      <label for="inputDropping">Dropping Point</label>
+      <input type="text" id="inputDropping" value="Shastri Maidan, Rajkot bus port">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="inputRepTime">Reporting Time</label>
+        <input type="text" id="inputRepTime" value="1:45 PM">
+      </div>
+      <div class="form-group">
+        <label for="inputBoardingTimeVal">Boarding Time</label>
+        <input type="text" id="inputBoardingTimeVal" value="2:00 PM">
+      </div>
+    </div>
+
+    <hr style="margin: 16px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+    <div class="form-group">
+      <label for="inputTravellerName">Passenger Name</label>
+      <input type="text" id="inputTravellerName" value="Gaurav Jadav">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="inputGender">Gender</label>
+        <select id="inputGender">
+          <option value="Male" selected>Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="inputSeat">Seat Number</label>
+        <input type="text" id="inputSeat" value="12">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="inputPrice">Total Ticket Price (₹)</label>
+      <input type="number" id="inputPrice" value="533">
+    </div>
+
+    <button class="btn-action btn-download" onclick="downloadTicketImage()">
+      Download Ticket Image (PNG)
+    </button>
+    <button class="btn-action btn-print" onclick="window.print()">
+      Print Ticket / Save PDF
+    </button>
+  </div>
+
+  <!-- Ticket View Container -->
+  <div class="ticket-container">
+    <div class="ticket-card" id="ticketCard">
+
+      <!-- Paytm Travel Brand Header -->
+      <div class="ticket-header">
+        <div class="paytm-logo">
+          <!-- Scalable SVG Paytm Travel Logo -->
+          <svg viewBox="0 0 240 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.9 22.8c0-5.8 4.3-10.1 9.9-10.1s9.9 4.3 9.9 10.1c0 5.8-4.3 10.1-9.9 10.1s-9.9-4.3-9.9-10.1zm14.7 0c0-3.3-2.1-5.7-4.8-5.7s-4.8 2.4-4.8 5.7c0 3.3 2.1 5.7 4.8 5.7s4.8-2.4 4.8-5.7zM34.9 32.5h-4.8V6.2h4.8v26.3zM45.5 25.1L38.4 6.2h5.1L48 20.3l4.5-14.1h5.1l-7.1 18.9v7.4h-5v-7.4zM68.1 32.5H63.3V10.2H59V6.2h9.1v26.3zM74.9 13.9c0-1.8 1.4-3.1 3.2-3.1s3.2 1.3 3.2 3.1v18.6H76.5v-18c0-1-.6-1.5-1.3-1.5-.8 0-1.4.6-1.4 1.5v18H69V6.2h4.8v4.1c1-2.5 3.3-4.1 6.1-4.1 3.7 0 6 2.4 6 6v20.3H81.1V13.9c0-.9-.6-1.4-1.3-1.4-.7 0-1.3.5-1.3 1.4v18.6h-4.8v-18.6z" fill="#00baf2"/>
+            <path d="M0 32.5h4.8v-7.9h3.7c4.6 0 7.8-2.6 7.8-7.2S13.1 10.2 8.5 10.2H0v22.3zm4.8-11.9v-6.4H8.5c2 0 3.2 1 3.2 3.2s-1.2 3.2-3.2 3.2H4.8z" fill="#002e6e"/>
+            <path d="M106.9 25.6h-11c0 2.2 1.7 3.8 4.3 3.8 1.9 0 3.2-.8 3.8-2.2h4.6c-.9 3.5-4.2 5.9-8.4 5.9-5.9 0-9.2-4.2-9.2-9.6s3.3-9.6 8.9-9.6c5.7 0 8.5 4.1 8.5 9.1v2.6zm-4.4-3.5c-.1-2-1.7-3.4-3.8-3.4-2.1 0-3.7 1.4-4 3.4h7.8zM121.2 32.5h-4.5l-1.3-3.4c-1.3 2.5-3.8 3.8-6.6 3.8-4.4 0-7.3-2.9-7.3-7.2s2.9-7.2 7.3-7.2c2.7 0 5.2 1.3 6.6 3.8V16h4.8v16.5zm-4.8-6.6c0-2.4-1.6-4.1-4.1-4.1s-4.1 1.7-4.1 4.1 1.6 4.1 4.1 4.1 4.1-1.7 4.1-4.1zM137.9 16.3h-4.8l-3.3 10.5-3.3-10.5h-4.8l5.8 16.2h4.5l5.9-16.2zM148.9 32.5h-4.8V16.3h4.8v16.2zm0-21.4h-4.8V6.2h4.8v4.9zM153.9 32.5V6.2h4.8v26.3h-4.8z" fill="#002e6e"/>
+            <!-- Custom word "travel" styled next to logo in correct blue -->
+            <text x="165" y="30" font-family="'Inter', sans-serif" font-weight="700" font-size="20" fill="#00baf2">travel</text>
+          </svg>
+        </div>
+        <div class="assistance-box">
+          For Assistance Operator Contact:
+          <span>
+            <a href="tel:7878780701" id="lblOperatorPhone">
+              <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block; vertical-align:middle; margin-right:2px;"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              7878780701
+            </a>
+          </span>
+        </div>
+      </div>
+
+      <!-- IDs Info Bar -->
+      <div class="ids-section">
+        <div class="id-col">
+          <div class="id-label">PNR</div>
+          <div class="id-value" id="lblPnr">2319478158</div>
+        </div>
+        <div class="id-col">
+          <div class="id-label">Ticket ID</div>
+          <div class="id-value" id="lblTicketId">2511209</div>
+        </div>
+        <div class="id-col">
+          <div class="id-label">Order ID</div>
+          <div class="id-value" id="lblOrderId">26999958747</div>
+        </div>
+      </div>
+
+      <!-- Blue Journey Banner -->
+      <div class="journey-banner">
+        <div class="journey-point dep">
+          <div class="jp-label">Departure</div>
+          <div class="jp-city" id="lblDepCity">ANJAR</div>
+          <div class="jp-time" id="lblDepTime">2:00 PM, Sat, 06 Jun 2026</div>
+        </div>
+
+        <div class="bus-indicator">
+          <!-- SVG Bus Icon -->
+          <svg viewBox="0 0 24 24">
+            <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42.99L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
+          </svg>
+        </div>
+
+        <div class="journey-point arr">
+          <div class="jp-label">Arrival</div>
+          <div class="jp-city" id="lblArrCity">RAJKOT</div>
+          <div class="jp-time" id="lblArrTime">6:30 PM, Sat, 06 Jun 2026</div>
+        </div>
+      </div>
+
+      <!-- Details List Box -->
+      <div class="details-box">
+        <!-- 1. Bus Operator -->
+        <div class="detail-item full-width">
+          <div class="detail-title">
+            <svg viewBox="0 0 24 24"><path d="M4 16c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h10v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99C18.72 2.42 18.16 2 17.5 2h-11c-.66 0-1.21.42-1.42.99L3 9v7zm2.5-3c-.83 0-1.5-.67-1.5-1.5S5.67 10 6.5 10s1.5.67 1.5 1.5S7.33 13 6.5 13zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 8l1.5-4.5h11L19 8H5z"/></svg>
+            Bus Operator Name
+          </div>
+          <div class="detail-value" id="lblOperator">GSRTC (Gujarat State Road Transport Corp)</div>
+        </div>
+
+        <!-- 2. Driver & Vehicle -->
+        <div class="detail-item full-width">
+          <div class="detail-title">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            Driver Contact & Vehicle Number
+          </div>
+          <div class="detail-value sub-info">
+            You will get the driver contact number and vehicle number 30 mins to 1 hour before departure.
+          </div>
+        </div>
+
+        <!-- 3. Boarding Point -->
+        <div class="detail-item full-width">
+          <div class="detail-title">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Boarding Point
+          </div>
+          <div class="detail-value" id="lblBoarding">Anjar bus stand</div>
+        </div>
+
+        <!-- 4. Dropping Point -->
+        <div class="detail-item full-width">
+          <div class="detail-title">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Dropping Point
+          </div>
+          <div class="detail-value" id="lblDropping">Shastri Maidan, Rajkot bus port</div>
+        </div>
+
+        <!-- 5. Reporting Time -->
+        <div class="detail-item">
+          <div class="detail-title">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+            Reporting Time
+          </div>
+          <div class="detail-value" id="lblRepTime">1:45 PM</div>
+        </div>
+
+        <!-- 6. Boarding Time -->
+        <div class="detail-item">
+          <div class="detail-title">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+            Boarding Time
+          </div>
+          <div class="detail-value" id="lblBoardingTime">2:00 PM</div>
+        </div>
+
+        <!-- 7. Bus Type -->
+        <div class="detail-item full-width">
+          <div class="detail-title">
+            <svg viewBox="0 0 24 24"><path d="M20 12h-2v8h2v-8zm-6 0h-2v8h2v-8zm-6 0H6v8h2v-8zM18 2H6c-1.1 0-2 .9-2 2v4h16V4c0-1.1-.9-2-2-2zm0 4H6V4h12v2z"/></svg>
+            Bus Type
+          </div>
+          <div class="detail-value" id="lblBusType">GSRTC AC Sleeper 2+1</div>
+        </div>
+      </div>
+
+      <!-- Traveller Details Section -->
+      <div class="section-title">Traveller Details</div>
+      <div class="traveller-row">
+        <div class="traveller-name" id="lblTravellerName">1. Gaurav Jadav</div>
+        <div class="traveller-gender" id="lblGender">Male</div>
+        <div class="traveller-seat" id="lblSeat">Seat No: 12</div>
+      </div>
+
+      <!-- Fare & Payment Details -->
+      <div class="section-title" style="margin-top: 14px;">Fare & Payment Details</div>
+      <div class="fare-box">
+        <div class="fare-row">
+          <div>Base Fare (1 Traveller):</div>
+          <div id="lblBaseFare">₹ 500</div>
+        </div>
+        <div class="fare-row">
+          <div>Paytm Discount / Promo Code:</div>
+          <div id="lblDiscount">- ₹ 40</div>
+        </div>
+        <div class="fare-row">
+          <div>SGST on Base Fare (2.5%):</div>
+          <div id="lblSgst">₹ 36.50</div>
+        </div>
+        <div class="fare-row">
+          <div>CGST on Base Fare (2.5%):</div>
+          <div id="lblCgst">₹ 36.50</div>
+        </div>
+        <div class="fare-row total">
+          <div>Total Amount Paid:</div>
+          <div id="lblTotalPaid" style="font-size: 13px; font-weight: 700;">₹ 533</div>
+        </div>
+        <div class="promo-applied-row">
+          <div>Promo Applied:</div>
+          <div class="promo-badge" id="lblPromo">REDPRO</div>
+        </div>
+      </div>
+
+      <!-- Cancellation Policy -->
+      <div class="section-title" style="margin-top: 16px;">Cancellation Policy:</div>
+      <div class="cancellation-intro">
+        a. Cancellation charges are calculated on the actual fare of the ticket. If any discount coupons are used while purchasing the ticket, the discounted value would be used to calculate the refund amount when a ticket is cancelled.
+        <br>
+        b. Cancellation policy is calculated based on the scheduled departure time of the bus service (i.e. service start time).
+      </div>
+
+      <table class="cancellation-table">
+        <thead>
+          <tr>
+            <th>Time of Cancellation</th>
+            <th>Refund percentage</th>
+            <th>Refund Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td id="lblCancelRow1">Cancelled before Sat, 6 Jun 1:59 PM</td>
+            <td>80%</td>
+            <td id="lblRefund1">₹ 426.40</td>
+          </tr>
+          <tr>
+            <td id="lblCancelRow2">Between Sat, 6 Jun 2:00 PM and Sun, 7 Jun 1:59 AM</td>
+            <td>50%</td>
+            <td id="lblRefund2">₹ 266.50</td>
+          </tr>
+          <tr>
+            <td>Non-refundable After departure time</td>
+            <td>Non-refundable</td>
+            <td>Non-refundable</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Terms & Conditions -->
+      <div class="terms-text">
+        <strong>Terms and Conditions:</strong><br>
+        Paytm is only a bus ticket booking platform. It does not operate bus services of its own. In order to provide a comprehensive choice of bus operators, departure times and prices to customers, it has tied up with many bus operators and service providers.
+        <br>
+        <strong>a. Child Policy:</strong> It is mandatory for children above the age of 3 years to have a bus ticket. Please present a valid ID card for the child at the time of boarding.
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Live update functions
+    const inputs = {
+      pnr: document.getElementById('inputPnr'),
+      ticketId: document.getElementById('inputTicketId'),
+      orderId: document.getElementById('inputOrderId'),
+      depCity: document.getElementById('inputDepCity'),
+      arrCity: document.getElementById('inputArrCity'),
+      depTime: document.getElementById('inputDepTime'),
+      arrTime: document.getElementById('inputArrTime'),
+      operator: document.getElementById('inputOperator'),
+      busType: document.getElementById('inputBusType'),
+      boarding: document.getElementById('inputBoarding'),
+      dropping: document.getElementById('inputDropping'),
+      repTime: document.getElementById('inputRepTime'),
+      boardingTimeVal: document.getElementById('inputBoardingTimeVal'),
+      travellerName: document.getElementById('inputTravellerName'),
+      gender: document.getElementById('inputGender'),
+      seat: document.getElementById('inputSeat'),
+      price: document.getElementById('inputPrice')
+    };
+
+    const labels = {
+      pnr: document.getElementById('lblPnr'),
+      ticketId: document.getElementById('lblTicketId'),
+      orderId: document.getElementById('lblOrderId'),
+      depCity: document.getElementById('lblDepCity'),
+      arrCity: document.getElementById('lblArrCity'),
+      depTime: document.getElementById('lblDepTime'),
+      arrTime: document.getElementById('lblArrTime'),
+      operator: document.getElementById('lblOperator'),
+      busType: document.getElementById('lblBusType'),
+      boarding: document.getElementById('lblBoarding'),
+      dropping: document.getElementById('lblDropping'),
+      repTime: document.getElementById('lblRepTime'),
+      boardingTime: document.getElementById('lblBoardingTime'),
+      travellerName: document.getElementById('lblTravellerName'),
+      gender: document.getElementById('lblGender'),
+      seat: document.getElementById('lblSeat'),
+      baseFare: document.getElementById('lblBaseFare'),
+      discount: document.getElementById('lblDiscount'),
+      sgst: document.getElementById('lblSgst'),
+      cgst: document.getElementById('lblCgst'),
+      totalPaid: document.getElementById('lblTotalPaid'),
+      refund1: document.getElementById('lblRefund1'),
+      refund2: document.getElementById('lblRefund2'),
+      cancelRow1: document.getElementById('lblCancelRow1'),
+      cancelRow2: document.getElementById('lblCancelRow2')
+    };
+
+    // Auto-calculate fare breakdown to look perfectly authentic
+    function updateFareBreakdown() {
+      const totalPrice = parseFloat(inputs.price.value) || 0;
+      
+      // Calculate realistic parts
+      // Let's assume GST is 5% total (2.5% SGST, 2.5% CGST) included.
+      // Total = BaseFare - Discount + SGST + CGST
+      // Let's set a realistic BaseFare and a fixed discount, say Discount is ₹40.
+      const discount = 40;
+      const priceAfterDiscount = totalPrice + discount; // base + gst
+      // priceAfterDiscount = base * 1.05
+      const baseFare = Math.round((priceAfterDiscount / 1.05) * 100) / 100;
+      const gstTotal = Math.round((priceAfterDiscount - baseFare) * 100) / 100;
+      const singleGst = Math.round((gstTotal / 2) * 100) / 100;
+
+      labels.baseFare.innerText = `₹ ${baseFare.toFixed(2)}`;
+      labels.discount.innerText = `- ₹ ${discount.toFixed(2)}`;
+      labels.sgst.innerText = `₹ ${singleGst.toFixed(2)}`;
+      labels.cgst.innerText = `₹ ${singleGst.toFixed(2)}`;
+      labels.totalPaid.innerText = `₹ ${totalPrice}`;
+
+      // Update refunds in table
+      const refund80 = Math.round((totalPrice * 0.8) * 100) / 100;
+      const refund50 = Math.round((totalPrice * 0.5) * 100) / 100;
+      labels.refund1.innerText = `₹ ${refund80.toFixed(2)}`;
+      labels.refund2.innerText = `₹ ${refund50.toFixed(2)}`;
+    }
+
+    // Live binding event listeners
+    Object.keys(inputs).forEach(key => {
+      inputs[key].addEventListener('input', (e) => {
+        const val = e.target.value;
+        if (key === 'travellerName') {
+          labels.travellerName.innerText = `1. ${val}`;
+        } else if (key === 'seat') {
+          labels.seat.innerText = `Seat No: ${val}`;
+        } else if (key === 'price') {
+          updateFareBreakdown();
+        } else if (labels[key]) {
+          labels[key].innerText = val;
+          
+          // Also update cancellation dates dynamically based on Departure date string
+          if (key === 'depTime') {
+            updateCancellationDates(val);
+          }
+        }
+      });
+    });
+
+    function updateCancellationDates(depString) {
+      // Clean dates for cancellation box e.g. "2:00 PM, Sat, 06 Jun 2026"
+      // Attempt to extract date e.g. "Sat, 06 Jun" or keep it as is
+      try {
+        const parts = depString.split(',');
+        if (parts.length >= 3) {
+          const datePart = parts[1].trim() + ' ' + parts[2].trim().split(' ')[0] + ' ' + parts[2].trim().split(' ')[1];
+          labels.cancelRow1.innerText = `Cancelled before ${parts[1].trim()}, ${parts[2].trim().split(' ')[0]} ${parts[2].trim().split(' ')[1]} 1:59 PM`;
+          labels.cancelRow2.innerText = `Between ${parts[1].trim()}, ${parts[2].trim().split(' ')[0]} ${parts[2].trim().split(' ')[1]} 2:00 PM and next day`;
+        }
+      } catch (e) {
+        // Fallback if formatting doesn't match
+      }
+    }
+
+    // Set initial fare breakdown
+    updateFareBreakdown();
+    updateCancellationDates(inputs.depTime.value);
+
+    // High fidelity PNG download using html2canvas
+    function downloadTicketImage() {
+      const card = document.getElementById('ticketCard');
+      
+      // Temporary style adjustments to ensure canvas captures it perfectly without box-shadow artifacting
+      const originalShadow = card.style.boxShadow;
+      card.style.boxShadow = 'none';
+
+      // Options for html2canvas to achieve extreme crispness
+      const options = {
+        scale: 3, // High scale (retina resolution) for crispness
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: '#ffffff',
+        logging: false
+      };
+
+      html2canvas(card, options).then(canvas => {
+        // Restore styling
+        card.style.boxShadow = originalShadow;
+
+        // Trigger file download
+        const link = document.createElement('a');
+        link.download = `Paytm_Travel_Ticket_${inputs.pnr.value}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      }).catch(err => {
+        console.error('Error generating image: ', err);
+        alert('Could not generate the image. Please use standard print (Ctrl + P) and choose Save as PDF/Image.');
+      });
+    }
+  </script>
+</body>
+</html>
